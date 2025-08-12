@@ -1,0 +1,31 @@
+---
+platform: linux
+
+image_resource:
+  type: docker-image
+  source:
+    username: inspify
+    password: ((docker-hub-password))
+    repository: buildkite/puppeteer
+    tag: 'v1.15.0'
+
+inputs:
+  - name: inspify-lambda-rust-repository
+  - name: inspify-repository-api-tests
+
+caches:
+  - path: inspify-repository-api-tests/node_modules
+
+run:
+  path: sh
+  args:
+    - -exec
+    - |
+      if [ -f inspify-lambda-rust-repository/((servicename))/config/testing.properties ]; then
+        TEST=$(sed -rn 's/^TEST=([^\n]+)$/\1/p' inspify-lambda-rust-repository/((servicename))/config/testing.properties)
+        cd ./inspify-repository-api-tests/
+        npm install --silent
+        ./node_modules/.bin/ava ./$TEST
+      else
+        echo "No tests defined for service ((servicename))"
+      fi

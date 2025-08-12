@@ -1,0 +1,30 @@
+[package]
+name = "transfer_account_ownership"
+version = "0.1.0"
+authors = ["Flavio <flavio@inspify.com>"]
+edition = "2018"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+account_dao = { path = "../lib/account_dao" }
+cognito_dao = { path = "../lib/cognito_dao" }
+cognito_user_dao = { path = "../lib/cognito_user_dao" }
+user_entitlement_dao =  { path = "../lib/user_entitlement_dao" }
+entitlement_dao =  { path = "../lib/entitlement_dao" }
+common_lambda = { path = "../lib/common_lambda" }
+lambda_runtime = "0.7.3"
+log = "0.4.17"
+rusoto_ssm = { version = "0.46.0", default_features = false, features = ["native-tls"] }
+rusoto_cognito_idp = { version = "0.46.0", default_features = false, features = ["native-tls"] }
+role_dao = { path = "../lib/role_dao" }
+serde = "1.0.141"
+serde_json = "1.0.82"
+simplelog = "0.12.0"
+simple-error = "0.2.3"
+tokio = "1.20.1"
+user_dao = { path = "../lib/user_dao" }
+user_dto = { path = "../lib/user_dto" }
+chrono = "0.4.22"
+regex = "1.6.0"
+lazy_static = "1.4.0"

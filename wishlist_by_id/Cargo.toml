@@ -1,0 +1,19 @@
+[package]
+name = "wishlist_by_id"
+version = "0.1.2"
+authors = ["flavio <flavio@inspify.com>"]
+edition = "2018"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+lambda_runtime = "0.3.0"
+log = "^0.4"
+failure = "0.1.8"
+simple_logger = "1.5.0"
+simple-error = "^0.1"
+wishlist_dao = { path = "../lib/wishlist_dao" }
+wishlist_dto = { path = "../lib/wishlist_dto" }
+common_lambda = { path = "../lib/common_lambda" }
+serde = {version = "1.0.125", features = ["derive"]}
+tokio = "1.5.0"

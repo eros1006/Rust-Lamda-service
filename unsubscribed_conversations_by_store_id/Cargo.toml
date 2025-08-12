@@ -1,0 +1,23 @@
+[package]
+name = "unsubscribed_conversations_by_store_id"
+version = "0.1.0"
+authors = ["jamal <jamal@inspify.com>"]
+edition = "2018"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+lambda_runtime = "0.4.1"
+log = "^0.4"
+simple_logger = "1.5.0"
+simple-error = "^0.1"
+serde = {version = "1.0.104", features = ["derive"]}
+serde_json = "1.0.46"
+common_lambda  = { path = "../lib/common_lambda" }
+chat_websocket_connection_dao = { path = "../lib/chat_websocket_connection_dao" }
+chat_conversation_dao = { path = "../lib/chat_conversation_dao" }
+chat_conversation_dto = { path = "../lib/chat_conversation_dto" }
+tokio = "1.5.0"
+
+[dev-dependencies]
+chrono = "0.4.19"

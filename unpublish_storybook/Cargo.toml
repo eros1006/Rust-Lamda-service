@@ -1,0 +1,24 @@
+[package]
+name = "unpublish_storybook"
+version = "0.1.1"
+authors = ["Jamal Saepul Aziz <jamal.s.aziz@gmail.com>"]
+edition = "2018"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+chrono = "0.4.19"
+common_lambda = { path = "../lib/common_lambda" }
+lambda_runtime = "0.4.1"
+log = "^0.4"
+serde =  {version = "1.0.130", features = ["derive"]}
+serde_json = "1.0.72"
+simplelog = "^0.11.2"
+simple-error = "^0.2"
+storybook_cloudsearch_dao = { path = "../lib/storybook_cloudsearch_dao" }
+storybook_dao = { path = "../lib/storybook_dao" }
+storybook_dto = { path = "../lib/storybook_dto" }
+tokio = "^1.14"
+
+[dev-dependencies]
+entitlement_dao = { path = "../lib/entitlement_dao" }

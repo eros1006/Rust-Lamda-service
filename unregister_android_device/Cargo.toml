@@ -1,0 +1,29 @@
+[package]
+name = "unregister_android_device"
+version = "0.1.5"
+authors = ["jamal <jamal@inspify.com>", "flavio <flavio@inspify.com>"]
+edition = "2018"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+application_inventory_dao = { path = "../lib/application_inventory_dao" }
+cognito_dao = { path = "../lib/cognito_dao" }
+lambda_runtime = "0.7.0"
+log = "^0.4"
+rusoto_core = "0.47.0"
+rusoto_ssm = "0.47.0"
+serde = "1.0.130"
+serde_json = "1.0.68"
+simplelog = "0.12.0"
+simple-error = "0.2.3"
+store_device_dao = { path = "../lib/store_device_dao" }
+tokio = "1.5.0"
+user_dao = { path = "../lib/user_dao" }
+user_dto = { path = "../lib/user_dto" }
+lense_bar_configuration_dao = { path = "../lib/lense_bar_configuration_dao" }
+
+[dev-dependencies]
+application_inventory_dto = { path = "../lib/application_inventory_dto" }
+rusoto_cognito_idp = "0.47.0"
+store_device_dto = { path = "../lib/store_device_dto" }

@@ -1,0 +1,20 @@
+[package]
+name = "team_list_by_brand"
+version = "0.1.0"
+authors = ["Jamal Saepul Aziz <jamal.s.aziz@gmail.com>"]
+edition = "2018"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+common_lambda = { path = "../lib/common_lambda" }
+lambda_runtime = "0.4.1"
+log = "^0.4"
+rusoto_dynamodb = "0.46.0"
+serde = "1.0.132"
+serde_json = "1.0.74"
+simple_logger = "~1.13"
+simple-error = "^0.2"
+team_dao = { path = "../lib/team_dao" }
+team_dto = { path = "../lib/team_dto" }
+tokio = "^1.12"

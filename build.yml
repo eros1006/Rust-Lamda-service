@@ -1,0 +1,36 @@
+---
+platform: linux
+image_resource:
+  type: registry-image
+  source:
+    username: inspify
+    password: ((docker_hub_password))
+    repository: 'docker.io/inspify/lambda-rust'
+    tag: '0.6.7-rust-1.65.0'
+inputs:
+  - name: inspify-lambda-rust-repository
+outputs:
+  - name: ((servicename))
+    path: inspify-lambda-rust-repository/artifact
+
+run:
+  path: sh
+  args:
+    - -exec
+    - |
+      BUILD_VERSION=$(cat inspify-lambda-rust-repository/.git/short_ref)
+      mkdir -p inspify-lambda-rust-repository/artifact
+      sudo chown -R rust:rust inspify-lambda-rust-repository/((servicename))
+      ls -lart inspify-lambda-rust-repository/((servicename))
+      echo 'export PATH="$HOME/.cargo/bin:$PATH"' >> $HOME/.bashrc
+      . $HOME/.bashrc
+      export RUSTUP_HOME="$HOME/.rustup"
+      export CARGO_HOME="$HOME/.cargo"
+      export PATH="$CARGO_HOME/bin:$PATH"
+      RUSTUP_HOME=$HOME/.rustup CARGO_HOME=$HOME/.cargo rustup install 1.75.0
+      echo "rustc version is"
+      rustc --version
+      # Add the target
+      rustup target add x86_64-unknown-linux-musl
+      /usr/local/bin/build.sh ((servicename)) inspify-lambda-rust-repository/((servicename))
+      sudo cp inspify-lambda-rust-repository/((servicename))/((servicename)).zip inspify-lambda-rust-repository/artifact/((servicename))-$BUILD_VERSION.zip

@@ -1,0 +1,18 @@
+[package]
+name = "user_views_by_screen"
+version = "0.1.8"
+authors = ["flavio <flavio@inspify.com>"]
+edition = "2018"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+lambda_runtime = "0.7.1"
+log = "^0.4"
+failure = "0.1.8"
+simplelog = "0.12.0"
+simple-error = "0.2.3"
+storybook_analytics_dao = { path = "../lib/storybook_analytics_dao" }
+storybook_analytics_dto = { path = "../lib/storybook_analytics_dto" }
+serde = { version = "1.0.150", features = ["derive"] }
+tokio = "1.23.0"

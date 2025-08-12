@@ -1,0 +1,11 @@
+{
+    "folders": [
+        {
+            "path": "."
+        }
+    ],
+    "settings": {
+        "lldb.executable": "/usr/bin/lldb",  // Adjust this path if needed
+        "rust-analyzer.cargo.targetDir": "${workspaceFolder}/analytics_event_parser/target"
+    }
+}
